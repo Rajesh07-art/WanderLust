@@ -1,10 +1,10 @@
 mapboxgl.accessToken = mapToken;
 const map = new mapboxgl.Map({
-    accessToken: process.env.MAP_TOKEN,
+    accessToken: mapboxgl.accessToken,
     container: 'map', // container ID
     style: 'mapbox://styles/mapbox/streets-v12',
     center: listing.geometry.coordinates, // starting position [lng, lat]. Note that lat must be set between -90 and 90
-    zoom: 13.5 // starting zoom
+    zoom: 9 // starting zoom
     
 });
 
