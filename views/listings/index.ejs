@@ -1,0 +1,278 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+    /* For Scrollbar hide */
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    #filters {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+
+    /* Main Container */
+    .filters-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 1rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    /* Scrollable wrapper containing buttons and filters */
+    .filter-scroll-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        flex-grow: 1;
+        overflow: hidden;
+    }
+
+    /* Filters scroll area */
+    .filters-wrapper {
+        overflow-x: auto;
+        flex-grow: 1;
+        display: flex;
+        gap: 2rem;
+        scroll-behavior: smooth;
+        white-space: nowrap;
+        padding: 0 10px;
+    }
+
+    /* Arrow Buttons Styling (< and >) */
+    .scroll-btn {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        border-radius: 50% !important;
+        width: 34px !important;
+        height: 34px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        z-index: 10;
+        flex-shrink: 0;
+        cursor: pointer;
+        color: #222;
+    }
+
+    .scroll-btn:hover {
+        background-color: #f7f7f7 !important;
+        border-color: #222 !important;
+        transform: scale(1.05);
+    }
+
+    .left-scroll {
+        margin-right: 8px;
+    }
+
+    .right-scroll {
+        margin-left: 8px;
+    }
+
+    .filter {
+        opacity: 0.7;
+        transition: 0.2s;
+        min-width: max-content;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .filter:hover {
+        opacity: 1;
+        border-bottom: 2px solid black;
+        cursor: pointer;
+    }
+    
+
+    /* Tax Toggle Box Styling */
+    .tax-toggle {
+        border: 1px solid #ddd;
+        border-radius: 1rem;
+        height: 3.2rem;
+        padding: 0 1rem;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        flex-shrink: 0;
+        background-color: #fff;
+        margin-left: 1.5rem;
+    }
+
+    /* Hide tax info text by default */
+    .tax-info {
+        display: none;
+    }
+
+    /* Mobile Responsive Fix */
+    @media (max-width: 768px) {
+        .scroll-btn {
+            display: none;
+        }
+        .filters-container {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+        .tax-toggle {
+            align-self: flex-end;
+            margin-left: 0;
+        }
+    }
+</style>
+
+<div class="filters-container px-3">
+    <!-- Filter Scroll Wrapper with Left & Right Buttons -->
+    <div class="filter-scroll-wrapper">
+        <!-- Left Arrow Button (<) -->
+        <button class="btn scroll-btn left-scroll" onclick="scrollFilters(-250)" title="Scroll Left">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Update the filters list inside index.js as follows: -->
+<div id="filters" class="d-flex overflow-auto gap-4 py-3 align-items-center">
+    
+    <!-- Make each filter div an anchor tag or an onclick redirect. -->
+    <a href="/listings?category=Trending" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Trending' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p class="mb-0"><b>Trending</b></p>
+    </a>
+
+    <a href="/listings?category=Rooms" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Rooms' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p class="mb-0"><b>Rooms</b></p>
+    </a>
+
+    <a href="/listings?category=Iconic Cities" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Iconic Cities' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p class="mb-0"><b>Iconic Cities</b></p>
+    </a>
+
+    <a href="/listings?category=Mountain" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Mountain' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p class="mb-0"><b>Mountain</b></p>
+    </a>
+
+    <a href="/listings?category=Castles" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Castles' ? 'active-filter' : '' %>">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p class="mb-0"><b>Castles</b></p>
+    </a>
+
+    <a href="/listings?category=Amazing Pools" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Amazing Pools' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p class="mb-0"><b>Amazing Pools</b></p>
+    </a>
+
+    <a href="/listings?category=Camping" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Camping' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p class="mb-0"><b>Camping</b></p>
+    </a>
+
+    <a href="/listings?category=Farms" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Farms' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-tractor"></i></div>
+        <p class="mb-0"><b>Farms</b></p>
+    </a>
+
+    <a href="/listings?category=Arctic" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Arctic' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p class="mb-0"><b>Arctic</b></p>
+    </a>
+
+    <a href="/listings?category=Beach" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Beach' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p class="mb-0"><b>Beach</b></p>
+    </a>
+
+    <a href="/listings?category=Waterfront" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Waterfront' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-water"></i></div>
+        <p class="mb-0"><b>Waterfront</b></p>
+    </a>
+
+    <a href="/listings?category=Tiny Homes" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Tiny Homes' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-house-chimney"></i></div>
+        <p class="mb-0"><b>Tiny Homes</b></p>
+    </a>
+
+    <a href="/listings?category=Desert Safari" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Desert Safari' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-mountain-sun"></i></div>
+        <p class="mb-0"><b>Desert Safari</b></p>
+    </a>
+
+    <a href="/listings?category=Vineyards" class="filter text-center text-decoration-none text-dark <%= selectedCategory === 'Vineyards' ? 'active-filter' : '' %>">
+        <div><i class="fa-solid fa-seedling"></i></div>
+        <p class="mb-0"><b>Vineyards</b></p>
+    </a>
+</div>
+
+        <!-- Right Arrow Button (>) -->
+        <button class="btn scroll-btn right-scroll" onclick="scrollFilters(250)" title="Scroll Right">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Tax Switch Toggle -->
+    <div class="tax-toggle">
+        <div class="form-switch form-check-reverse">
+            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" style="cursor: pointer;">
+            <label class="form-check-label" for="flexSwitchCheckDefault" style="cursor: pointer;">Display total after taxes</label>
+        </div>
+    </div>
+</div>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+        <% for(let listing of allListings){ %>
+            <a href="/listings/<%= listing._id  %>" class="listing-link">
+                <div class="col mb-4">
+                    <div class="card h-100 listing-card">
+                        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"
+                            style="height: 20rem">
+                        <div class="card-img-overlay">WanderLust</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b><%= listing.title %></b><br>
+                                <!-- Base Price attribute stores the original price for calculation -->
+                                <span class="listing-price" data-base-price="<%= listing.price %>">
+                                    &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : 0 %>
+                                </span> / night
+                                <i class="tax-info">&nbsp;+18% GST</i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    </div>
+
+    <!-- JavaScript for Arrow Scrolling and Tax Toggle Switch -->
+    <script>
+        // 1. Horizontal Scroll Function for Filters
+        function scrollFilters(direction) {
+            const container = document.getElementById("filters");
+            container.scrollBy({ left: direction, behavior: 'smooth' });
+        }
+
+        // 2. Tax Toggle Switch Functionality
+        let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+        taxSwitch.addEventListener("click", () => {
+            let taxInfoElements = document.getElementsByClassName("tax-info");
+            let priceElements = document.getElementsByClassName("listing-price");
+
+            for (let i = 0; i < priceElements.length; i++) {
+                let basePrice = Number(priceElements[i].getAttribute("data-base-price"));
+                
+                if (taxSwitch.checked) {
+                    // Calculate total after 18% GST
+                    let totalPrice = Math.round(basePrice * 1.18);
+                    priceElements[i].innerHTML = `&#8377;${totalPrice.toLocaleString("en-IN")}`;
+                    taxInfoElements[i].style.display = "inline";
+                } else {
+                    // Revert back to original base price
+                    priceElements[i].innerHTML = `&#8377;${basePrice.toLocaleString("en-IN")}`;
+                    taxInfoElements[i].style.display = "none";
+                }
+            }
+        });
+    </script>

@@ -1,0 +1,200 @@
+<style>
+  /* Airbnb style pill container */
+  .search-pill-container {
+    background-color: #f7f7f7;
+    border: 1px solid #dddddd;
+    border-radius: 40px;
+    padding: 6px 8px 6px 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .search-pill-container:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+
+  .search-section {
+    padding: 0 12px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .search-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #222222;
+    display: block;
+    text-align: left;
+  }
+
+  .search-input-field {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #717171;
+    outline: none;
+    width: 200px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .search-input-field::placeholder {
+    color: #717171;
+    font-weight: 400;
+  }
+
+  .search-input-field:focus {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* Red Search Button with icon */
+  .btn-search {
+    background-color: #DA1249;
+    color: whitesmoke;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-search:hover {
+    background-color: #c00f3f;
+    color: whitesmoke;
+  }
+
+  .btn-search i {
+    margin-right: 0;
+    font-size: 14px;
+  }
+
+  /* Dropdown Popups Styling */
+  .search-popup {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 2rem;
+    padding: 1.5rem;
+    z-index: 100;
+  }
+
+  .search-popup.active {
+    display: block;
+  }
+
+  /* Hover effect for suggestion items */
+  .hover-bg:hover {
+    background-color: #f7f7f7;
+    border-radius: 8px;
+  }
+
+  .pointer {
+    cursor: pointer;
+  }
+
+  /* --- RESPONSIVE FIX FOR MOBILE SCREENS --- */
+  @media (max-width: 768px) {
+    .search-pill-container {
+      width: 100%;
+      border-radius: 25px;
+      padding: 4px 6px 4px 14px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-section {
+      padding: 0;
+      flex-grow: 1;
+    }
+
+    .search-input-field {
+      width: 100%;
+    }
+
+    .search-label {
+      display: none;
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/listings">Explore</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="navbar-nav mx-auto">
+        <form class="d-flex align-items-center search-pill-container" role="search" action="/listings" method="GET">
+
+          <!-- Where Section -->
+          <div class="search-section" onclick="togglePopup('where-popup', event)">
+            <span class="search-label">Where</span>
+            <input class="form-control search-input-field" type="search" name="q" id="where-input"
+              placeholder="Search destinations" autocomplete="off" />
+
+            <!-- Where Suggested Dropdown -->
+            <div id="where-popup" class="search-popup" onclick="event.stopPropagation()" style="width: 350px;">
+              <h6 class="fw-bold mb-3" style="font-size: 14px; color: #222;">Suggested destinations</h6>
+              <div class="d-flex flex-column gap-2" style="max-height: 220px; overflow-y: auto;">
+                <div class="p-2 rounded pointer hover-bg" onclick="selectDestination('North Goa')" style="font-size: 14px;"><i class="fa-solid fa-location-dot me-2 text-danger"></i> North Goa, Goa</div>
+                <div class="p-2 rounded pointer hover-bg" onclick="selectDestination('Bhopal')" style="font-size: 14px;"><i class="fa-solid fa-location-dot me-2 text-danger"></i> Bhopal, Madhya Pradesh</div>
+                <div class="p-2 rounded pointer hover-bg" onclick="selectDestination('Mumbai')" style="font-size: 14px;"><i class="fa-solid fa-location-dot me-2 text-danger"></i> Mumbai, Maharashtra</div>
+                <div class="p-2 rounded pointer hover-bg" onclick="selectDestination('New Delhi')" style="font-size: 14px;"><i class="fa-solid fa-location-dot me-2 text-danger"></i> New Delhi, Delhi</div>
+                <div class="p-2 rounded pointer hover-bg" onclick="selectDestination('Udaipur')" style="font-size: 14px;"><i class="fa-solid fa-location-dot me-2 text-danger"></i> Udaipur, Rajasthan</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Search Button -->
+          <button class="btn btn-search" type="submit">
+            <i class="fa-sharp fa-solid fa-magnifying-glass"></i>
+          </button>
+
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          </li>
+          <% if(!currUser){ %>
+            <li class="nav-item">
+              <a class="nav-link active" href="/signup"><b>Sign up</b></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/login"><b>Log in</b></a>
+            </li>
+          <% } %>
+          <% if(currUser){ %>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout"><b>Log out</b></a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

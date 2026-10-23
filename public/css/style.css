@@ -1,0 +1,169 @@
+* {
+    margin: 0%;
+    padding: 0%;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    /* font-optical-sizing: auto;font-style: normal; */
+    font-weight: 400 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+.container {
+    flex: 1;
+}
+
+.navbar {
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: black !important;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: black;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+
+.f-info {
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-around;
+
+}
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2 rem;
+}
+
+.card-img-top {
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text p {
+    font-weight: 400;
+}
+
+.listing-link {
+    text-decoration: none !important;
+}
+
+/* Card Effect */
+.card-img-overlay {
+    opacity: 0;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.3;
+    background-color: white;
+}
+
+.add-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+    margin-bottom: 3rem;
+}
+
+/* Show Page */
+.show-img {
+    height: 30vh;
+}
+
+.btns {
+    display: flex;
+}
+
+/* Map */
+#map {
+    height: 400px;
+    width: 70vh;
+}
+
+    /* Map container responsive fix */
+#map {
+    width: 100% !important; /* 120% ki jagah 100% karein taaki overflow na ho */
+    height: 350px;          /* Default height for mobile devices */
+    border-radius: 10px;
+}
+
+@media (min-width: 768px) {
+    #map {
+        height: 500px;      /* Larger height for tablets and laptops */
+    }
+}
+
+/* --- RESPONSIVE FIX FOR PRICING & TOTAL AFTER TAXES --- */
+.tax-info {
+    display: none; /* By default hidden agar aap Airbnb jaisa toggle switch use kar rahe hain */
+    font-size: 0.85rem;
+    color: #717171;
+}
+
+.tax-toggle {
+    border: 1px solid #dee2e6;
+    border-radius: 1rem;
+    padding: 1rem;
+    height: 3.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+/* Mobile Devices ke liye pricing alignment */
+@media (max-width: 768px) {
+    .tax-toggle {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Show page par price aur total after taxes section ka layout fix */
+    .card-body p, .listing-details {
+        font-size: 0.95rem;
+    }
+}
