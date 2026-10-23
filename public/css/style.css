@@ -109,6 +109,12 @@ body {
     margin-bottom: 3rem;
 }
 
+/* @media (min-width: 10px) {
+    .edit-btn{
+        width: 30px;
+    }
+} */
+
 /* Show Page */
 .show-img {
     height: 30vh;
@@ -165,5 +171,40 @@ body {
     /* Show page par price aur total after taxes section ka layout fix */
     .card-body p, .listing-details {
         font-size: 0.95rem;
+    }
+}
+
+/* --- Edit & Delete Buttons Styling & Responsiveness --- */
+.btns {
+    display: flex;
+    align-items: center;
+    gap: 1rem;            /* Desktop par dono buttons ke beech ka distance */
+    margin-top: 1.5rem;
+}
+
+.btns a, 
+.btns form {
+    margin: 0 !important;
+}
+
+/* Edit button specific styling */
+.btns .edit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* Mobile Devices ke liye responsive layout (Screen size 768px se kam hone par) */
+@media (max-width: 768px) {
+    .btns {
+        flex-direction:row;  /* Buttons ek ke niche ek stack ho jayenge */
+        width: 30%;
+        gap: 0.75rem;
+    }
+
+    .btns a, 
+    .btns form, 
+    .btns .btn {
+        width: 200% !important;  /* Mobile par dono buttons full width ho jayenge */
+        text-align: center;
     }
 }
