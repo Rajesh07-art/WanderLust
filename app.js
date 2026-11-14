@@ -20,6 +20,8 @@ const User = require("./models/user.js");
 const listingsRouter = require("./routes/listings.js");
 const reviewsRouter = require("./routes/review.js")
 const userRouter = require("./routes/user.js");
+const bookingRouter = require("./routes/booking.js");
+const Razorpay = require('razorpay');
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -41,6 +43,7 @@ app.use(express.urlencoded({extended: true}))
 app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
+
 
 const store = MongoStore.create({
     mongoUrl: dbUrl,
@@ -77,6 +80,24 @@ passport.use(new LocalStrategy(User.authenticate()))
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+const razorpayInstance = new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET
+});
+
+
+// Local function declaration inside EJS
+const getInitials = (name) => {
+    if (!name) return "U";
+    const parts = name.trim().split(" ");
+    if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return parts[0].substring(0, 2).toUpperCase();
+};
 
 // This middleware defines currUser for your navbar!
 app.use((req, res, next) => {
@@ -84,6 +105,7 @@ app.use((req, res, next) => {
     console.log(res.locals.success);
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
+    res.locals.getInitials = getInitials;
     next();
 })
 
@@ -92,6 +114,7 @@ app.use((req, res, next) => {
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter)
 app.use("/", userRouter);
+app.use("/listings", bookingRouter);
 
 
 app.all("/{*splat}", (req, res, next) => {

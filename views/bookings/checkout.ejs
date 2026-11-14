@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="fw-bold mb-4">Review and Pay</h2>
+        
+        <!-- Booking Summary Card -->
+        <div class="card shadow-sm p-4 border-0 rounded-4 mb-4 bg-light">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <img src="<%= listing.image.url %>" class="img-fluid rounded-3 shadow-sm" alt="listing image" style="height: 140px; object-fit: cover; width: 100%;">
+                </div>
+                <div class="col-md-8">
+                    <h5 class="fw-bold text-dark"><%= listing.title %></h5>
+                    <p class="text-muted small mb-2"><i class="fa-solid fa-location-dot"></i> <%= listing.location %>, <%= listing.country %></p>
+                    <hr class="my-2">
+                    <div class="row text-secondary small">
+                        <div class="col-6"><b>Check-in:</b> <%= checkIn %></div>
+                        <div class="col-6"><b>Check-out:</b> <%= checkOut %></div>
+                    </div>
+                    <div class="mt-2 d-flex justify-content-between align-items-center">
+                        <span class="text-muted"><%= nights %> Night(s)</span>
+                        <h4 class="fw-bold text-dark mb-0">&#8377; <%= totalPrice.toLocaleString("en-IN") %></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Button -->
+        <button id="rzp-button" class="btn btn-danger w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm">
+            Pay &#8377; <%= totalPrice.toLocaleString("en-IN") %> with Razorpay
+        </button>
+    </div>
+</div>
+
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "<%= razorpayKey %>", 
+        "amount": "<%= order.amount %>", 
+        "currency": "<%= order.currency %>",
+        "name": "WanderLust",
+        "description": "Booking payment for <%= listing.title %>",
+        "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=200&q=80",
+        "order_id": "<%= order.id %>", 
+        "handler": async function (response){
+            try {
+                // Send payment success data to your confirm route to save the booking in MongoDB
+                let res = await fetch("/listings/<%= listing._id %>/confirm", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        checkIn: "<%= checkIn %>",
+                        checkOut: "<%= checkOut %>",
+                        totalPrice: "<%= totalPrice %>",
+                        paymentId: response.razorpay_payment_id
+                    })
+                });
+
+                if (res.ok) {
+                    window.location.href = "/listings?booked=true";
+                } else {
+                    alert("Payment received, but failed to save booking on server.");
+                }
+            } catch (err) {
+                console.error("Error saving booking:", err);
+                window.location.href = "/listings";
+            }
+        },
+        "prefill": {
+            "name": "<%= currUser ? currUser.username : 'Guest User' %>",
+            "email": "<%= currUser && currUser.email ? currUser.email : 'user@example.com' %>"
+        },
+        "theme": {
+            "color": "#ff385c"
+        }
+    };
+    
+    var rzp1 = new Razorpay(options);
+    
+    document.getElementById('rzp-button').onclick = function(e){
+        rzp1.open();
+        e.preventDefault();
+    };
+</script>

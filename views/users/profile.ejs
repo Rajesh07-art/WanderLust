@@ -1,0 +1,66 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+    <!-- User Info Card -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 p-4 rounded-4 text-center">
+            <div class="mb-3">
+                <% if (currUser.profileImage && currUser.profileImage.url) { %>
+                    <img src="<%= currUser.profileImage.url %>" class="rounded-circle img-fluid shadow-sm" width="100" height="100" style="object-fit: cover;">
+                <% } else { %>
+                    <div class="profile-initials-avatar mx-auto fs-3" style="width: 80px; height: 80px;">
+                        <%= getInitials(currUser.username) %>
+                    </div>
+                <% } %>
+            </div>
+            <h4 class="fw-bold"><%= currUser.username %></h4>
+            <p class="text-muted small"><%= currUser.email %></p>
+            <hr>
+            <div class="text-start small text-secondary">
+                <p class="mb-1"><b>Role:</b> WanderLust Member</p>
+                <p class="mb-0"><b>Member Since:</b> Active Traveler</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Activity Section (Listings & Bookings) -->
+    <div class="col-md-8">
+        <h3 class="fw-bold mb-3">My Bookings</h3>
+        <% if (userBookings && userBookings.length > 0) { %>
+            <div class="list-group mb-4">
+                <% userBookings.forEach(booking => { %>
+                    <div class="list-group-item list-group-item-action p-3 rounded-3 mb-2 shadow-sm border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-1"><%= booking.listing ? booking.listing.title : 'Listing' %></h5>
+                            <span class="badge bg-success">Paid</span>
+                        </div>
+                        <p class="text-muted small mb-1">Check-in: <%= booking.checkIn %> | Check-out: <%= booking.checkOut %></p>
+                        <h6 class="text-danger fw-bold mb-0">&#8377; <%= booking.totalPrice ? booking.totalPrice.toLocaleString("en-IN") : '' %></h6>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="text-muted p-3 bg-light rounded-3">You haven't booked any places yet.</p>
+        <% } %>
+
+        <h3 class="fw-bold mb-3 mt-4">My Listings</h3>
+        <% if (userListings && userListings.length > 0) { %>
+            <div class="row row-cols-lg-2 row-cols-md-1 g-3">
+                <% userListings.forEach(listing => { %>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm rounded-3">
+                            <img src="<%= listing.image.url %>" class="card-img-top rounded-top-3" style="height: 120px; object-fit: cover;">
+                            <div class="card-body p-3">
+                                <h6 class="fw-bold text-truncate"><%= listing.title %></h6>
+                                <p class="text-muted small mb-2">&#8377; <%= listing.price.toLocaleString("en-IN") %> / night</p>
+                                <a href="/listings/<%= listing._id %>" class="btn btn-sm btn-outline-dark w-100">View Listing</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="text-muted p-3 bg-light rounded-3">You haven't created any listings yet.</p>
+        <% } %>
+    </div>
+</div>
