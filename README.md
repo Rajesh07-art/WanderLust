@@ -1,41 +1,58 @@
 # 🌍 WanderLust
 
-> An Airbnb-inspired full-stack web application built with the MERN stack (Node.js, Express, EJS, MongoDB) that allows users to explore, create, manage, and review vacation rental listings.
+A full-stack Airbnb-inspired travel accommodation web application built with **Node.js, Express.js, MongoDB, and EJS** following the **MVC architecture**. Users can explore vacation rentals, manage their own listings, leave reviews, view property locations on interactive maps, and complete secure bookings via Razorpay.
+
+🔗 **Live Demo:** [WanderLust on Render](https://wanderlust-hjzg.onrender.com/listings) *(Note: Render free tier may take 30–60s to wake up on the first visit)*
 
 ---
 
 ## ✨ Features
 
-- **User Authentication & Authorization:** Secure sign up, log in, and log out functionality using Passport.js with session management.
-- **Listings Management (CRUD):** Users can create, view, edit, and delete their property listings.
-- **Interactive Maps (Mapbox):** Integrated interactive maps to pinpoint property locations dynamically.
-- **Image Uploads (Cloudinary):** Seamless image uploading and cloud storage for property listings.
-- **Reviews & Ratings:** Authenticated users can leave reviews and ratings for specific listings.
-- **Dynamic Pricing & Tax Switch:** Interactive toggle for displaying prices with or without taxes.
-- **Responsive UI:** Built with Bootstrap and custom CSS for a modern, mobile-friendly interface.
+* **Authentication & Authorization:** Secure signup, login, logout, and route protection using Passport.js (`passport-local`) with persistent sessions.
+* **Listings Management (CRUD):** Full create, read, update, and delete workflow with owner-only authorization for edits and deletions.
+* **Online Booking & Payments (Razorpay):** Seamless property booking flow with Razorpay checkout integration, order creation, and server-side payment signature verification.
+* **Interactive Maps (Mapbox):** Dynamic geocoding and interactive map pins via Mapbox GL JS to display exact property locations.
+* **Cloud Image Uploads (Cloudinary):** Multer + Cloudinary integration for reliable image uploads and cloud storage.
+* **Reviews & Ratings:** Authenticated users can post and delete star ratings and reviews on listings.
+* **Dynamic Pricing & Tax Toggle:** Interactive switch to preview nightly prices with or without taxes.
+* **Server-Side Validation & Error Handling:** Joi schemas and custom async error wrappers to prevent invalid or malformed requests.
+* **Responsive UI:** Clean, mobile-friendly interface built with Bootstrap 5 and custom CSS.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** EJS (Embedded JavaScript), HTML5, CSS3, Bootstrap 5, JavaScript
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB, Mongoose ODM
-- **Authentication & Authorization:** Passport.js, Passport-Local
-- **APIs & Services:** Mapbox GL JS, Cloudinary API
-- **Validation & Security:** Joi (Server-side validation), Express Sessions, Connect-Flash
+* **Backend:** Node.js, Express.js (MVC Architecture)
+* **Frontend:** EJS (with `ejs-mate`), HTML5, CSS3, Bootstrap 5, JavaScript
+* **Database:** MongoDB Atlas, Mongoose ODM
+* **Auth & Sessions:** Passport.js, `passport-local`, `express-session`, `connect-flash`
+* **Payments:** Razorpay SDK (Order Creation & Signature Verification)
+* **External APIs:** Mapbox GL JS (Geocoding & Maps), Cloudinary API (Media Storage)
+* **Validation:** Joi
 
 ---
 
-## 🚀 Getting Started
+📂 Project Structure
 
-To get a local copy up and running, follow these simple steps.
+```text
+WanderLust/
+├── controllers/       # Route logic controllers (MVC)
+├── models/            # Mongoose schemas (Listing, Review, User, Booking)
+├── public/            # Static assets (CSS, JS, images)
+├── routes/            # Express router files (listing, review, user, booking)
+├── views/             # EJS templates (layouts, listings, users, includes)
+├── utils/             # Custom ExpressError & wrapAsync utilities
+├── cloudConfig.js     # Cloudinary & Multer storage setup
+├── schema.js          # Joi validation schemas
+├── app.js             # Application entry point
+└── package.json       # Dependencies and scripts
 
-### Prerequisites
+## 🚀 Getting Started (Local Setup)
+Prerequisites
+Node.js (v18+ or v21+ recommended)
+MongoDB (Local instance or MongoDB Atlas cluster)
+Accounts/API keys for Cloudinary, Mapbox, and Razorpay (Test Mode works for local development)
 
-Make sure you have installed:
-- [Node.js](https://nodejs.org/) (v21 or higher)
-- [MongoDB](https://www.mongodb.com/) (Local instance or MongoDB Atlas)
 
 ### Installation & Setup
 
@@ -53,20 +70,6 @@ Make sure you have installed:
 4. **Open in browser:**
     http://localhost:8080/listings
 
-
-📂 Project Structure
-
-WanderLust/
-│
-├── controllers/      # Route logic controllers
-├── models/           # Mongoose schemas (Listing, Review, User)
-├── public/           # Static assets (CSS, JS, images)
-├── routes/           # Express router files (listing, review, user)
-├── views/            # EJS templates (layouts, listings, users)
-├── utils/            # Error handling & wrapAsync utilities
-├── schema.js         # Joi validation schemas
-├── app.js            # Main entry point
-└── package.json      # Dependencies and scripts
 
 
 👤 Author
